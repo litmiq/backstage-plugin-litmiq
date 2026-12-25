@@ -1,0 +1,85 @@
+{
+  "name": "backstage-plugin-litmiq",
+  "version": "0.1.0",
+  "description": "Backstage entity card with the Litmiq security grade of an MCP server or AI agent repository.",
+  "license": "MIT",
+  "author": "Litmiq",
+  "homepage": "https://litmiq.com/integrations/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/litmiq/backstage-plugin-litmiq.git"
+  },
+  "bugs": {
+    "url": "https://github.com/litmiq/backstage-plugin-litmiq/issues"
+  },
+  "keywords": [
+    "backstage",
+    "backstage-plugin",
+    "mcp",
+    "mcp-security",
+    "security"
+  ],
+  "backstage": {
+    "role": "frontend-plugin",
+    "pluginId": "litmiq",
+    "pluginPackages": [
+      "backstage-plugin-litmiq"
+    ]
+  },
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./alpha": {
+      "types": "./dist/alpha.d.ts",
+      "import": "./dist/alpha.js",
+      "default": "./dist/alpha.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "alpha": [
+        "dist/alpha.d.ts"
+      ]
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "@backstage/catalog-model": "^1.7.0",
+    "@backstage/core-components": "^0.18.0",
+    "@backstage/frontend-plugin-api": "^1.0.0",
+    "@backstage/plugin-catalog-react": "^4.0.0"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "react-router-dom": "^6.30.2"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.0.0",
+    "@testing-library/dom": "^10.0.0",
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0",
+    "jsdom": "^26.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "react-router-dom": "^6.30.2",
+    "typescript": "^5.6.0",
+    "vitest": "^3.0.0"
+  }
+}
